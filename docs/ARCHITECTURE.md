@@ -133,9 +133,10 @@ applying `.do/app.yaml` directly: `SPACES_KEY` / `SPACES_SECRET` (`RUN_TIME`,
 `img-src` directive reads it at build time.
 
 **Local dev note:** `.env.local` must carry the real DigitalOcean `DATABASE_URL`
-(public hostname) for `npm run db:migrate` to run at all. Production has
-`drizzle/0000_*` through `0002_*` applied. Migrations are applied by hand; apply a
-destructive one only after the deploy that stops using the table is ACTIVE.
+(public hostname) for `npm run db:migrate` to run at all.
+`drizzle.__drizzle_migrations` in the database records what is applied. Migrations
+are applied by hand; apply a destructive one only after the deploy that stops using
+the table is ACTIVE.
 
 ### Never apply the committed spec directly
 

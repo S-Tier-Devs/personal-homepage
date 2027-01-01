@@ -3,8 +3,7 @@
  * answer with `{ error, message }`; `requireAdminAuth` answers with `{ error }`
  * alone, so both shapes are handled before falling back.
  *
- * Shared by the Links, Blog and Settings views;
- * extracted from links-view.tsx unchanged.
+ * Shared by the dashboard views; extracted from links-view.tsx unchanged.
  */
 export async function readApiError(response: Response, fallback: string): Promise<string> {
   try {

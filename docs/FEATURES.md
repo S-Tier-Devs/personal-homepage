@@ -7,7 +7,7 @@ that table to learn what's built.
 
 <!-- Row template:
 | F-0XX | Title | One-line description. | you / user:<name> / review | proposed | — |
-Status values: proposed → assigned (vX.Y) → shipped (vX.Y) / rejected
+Status values: proposed → assigned (vX.Y) → shipped (vX.Y) / rejected / removed (vX.Y)
 When shipped, move the row to ## Shipped.
 
 The Shipped rows below were backfilled at the ai-standards retrofit from the dated
@@ -42,4 +42,4 @@ so they read "pre-1.0". Work shipped from here on carries a real version.
 | F-010 | Document upload expansion | Any file type up to 50MB, downloads forced to `attachment`. | you | shipped (pre-1.0) | `plans/2026-07-28-document-upload-expansion.md` |
 | F-011 | DO migration phase 1 — data | All app data moved to the `homepage` database on the DO `apps-pg` cluster via Drizzle. | you | shipped (pre-1.0) | `plans/2026-07-29-do-migration-phase-1-data.md`; later phases move auth and storage |
 | F-013 | Blog | Public `/blog` + `/blog/[slug]` + RSS; `/dashboard/blog` admin with rich-text editor; blog-scoped API tokens so agents can create, edit, delete and publish; images on DO Spaces. | you | shipped (v0.2) | `plans/2026-10-22-blog.md`; spec `specs/2026-10-22-blog-design.md`; agent contract `docs/BLOG_API.md` |
-| F-014 | Remove Project-GSD | Removed the Tasks section, Overview tasks card, Settings key card, their API routes ahead of the Project-GSD shutdown; migration 0003 drops the `gsd_config` table after the deploy. | you | shipped (v0.3) | `plans/2027-01-01-remove-gsd.md`; spec `specs/2027-01-01-remove-gsd-design.md` |
+| F-014 | Remove Project-GSD | Removed the Tasks section, Overview tasks card, Settings key card, and their API routes ahead of the Project-GSD shutdown; migration 0003 drops the `gsd_config` table after the deploy. | you | shipped (v0.3) | `plans/2027-01-01-remove-gsd.md`; spec `specs/2027-01-01-remove-gsd-design.md` |
