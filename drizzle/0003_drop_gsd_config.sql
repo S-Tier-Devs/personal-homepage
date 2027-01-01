@@ -1,1 +1,1 @@
-DROP TABLE "gsd_config" CASCADE;
+DROP TABLE "gsd_config";

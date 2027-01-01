@@ -125,7 +125,7 @@ ai-standards/templates/AGENTS.md first, then sync outward. -->
 - **There is no RLS.** Authorization is application-level only; every data path must
   route through `requireAdminAuth`.
 - **Never log a raw query error or its wrapper message.** `DrizzleQueryError` puts
-  parameter *values* in `message` — it leaked the GSD API key once. Use
+  parameter *values* in `message` — it leaked a stored API key once. Use
   `logQueryError`, which logs the label, the unwrapped SQLSTATE, and the cause's
   message.
 - **Never revoke `EXECUTE` on `public.is_admin()`.** RLS policy expressions run in the

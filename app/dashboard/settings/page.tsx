@@ -49,7 +49,8 @@ export default async function SettingsPage() {
   // them. `Promise.allSettled` is what actually fires both in the same tick
   // *and* lets each be handled on its own terms: a failed token-list read is
   // non-fatal (the card starts empty), but a failed category read is fatal, which
-  // a bare `Promise.all` could not distinguish once a Drizzle query throws instead of returning a Supabase-style `{ error }`.
+  // a bare `Promise.all` could not distinguish once a Drizzle query throws
+  // instead of returning a Supabase-style `{ error }`.
   const categoriesPromise = db
     .select(CATEGORY_FIELDS)
     .from(dashboardCategories)

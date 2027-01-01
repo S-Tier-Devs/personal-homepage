@@ -3,9 +3,10 @@
  *
  * The dashboard pages are dynamic — each renders at request time and awaits its
  * data before it can stream. Next wraps `page.tsx` in a Suspense boundary
- * using this file, so on a client-side navigation the persistent shell (sidebar + header) stays put and this
- * skeleton appears immediately while the new page's data streams in, instead
- * of the previous page sitting frozen until the fetch resolves.
+ * using this file, so on a client-side navigation the persistent shell
+ * (sidebar + header) stays put and this skeleton appears immediately while the
+ * new page's data streams in, instead of the previous page sitting frozen until
+ * the fetch resolves.
  *
  * It mirrors the section-card shape (and the fill-height layout) so the swap to
  * real content is a fill, not a jump. Purely presentational — `aria-hidden`,

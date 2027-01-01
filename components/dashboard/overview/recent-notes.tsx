@@ -23,7 +23,8 @@ export default function RecentNotes({
   const notes = workspace === "work" ? workNotes : homeNotes;
 
   // Relative times read the clock, which the server render cannot share —
-  // a sanctioned clock-read-in-effect. Pills appear one frame after hydration; the rows themselves render immediately.
+  // a sanctioned clock-read-in-effect. Pills appear one frame after hydration;
+  // the rows themselves render immediately.
   const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
