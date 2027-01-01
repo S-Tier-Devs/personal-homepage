@@ -1,10 +1,9 @@
 /**
  * Instant navigation fallback for every dashboard section.
  *
- * The dashboard pages are dynamic — each renders at request time and awaits a
- * Supabase query (and, for Tasks, two external Project-GSD calls). Next wraps
- * `page.tsx` in a Suspense boundary using this file, so on a client-side
- * navigation the persistent shell (sidebar + header) stays put and this
+ * The dashboard pages are dynamic — each renders at request time and awaits its
+ * data before it can stream. Next wraps `page.tsx` in a Suspense boundary
+ * using this file, so on a client-side navigation the persistent shell (sidebar + header) stays put and this
  * skeleton appears immediately while the new page's data streams in, instead
  * of the previous page sitting frozen until the fetch resolves.
  *

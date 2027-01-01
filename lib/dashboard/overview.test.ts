@@ -1,84 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  capRows,
   formatShortDate,
-  localTodayIso,
   noteSnippet,
   relativeTime,
-  selectDueTasks,
 } from "@/lib/dashboard/overview";
-import type { GsdTask } from "@/lib/gsd/client";
-
-/** Minimal valid GsdTask; tests override only what they exercise. */
-function task(overrides: Partial<GsdTask>): GsdTask {
-  return {
-    id: "t-default",
-    title: "Task",
-    done: false,
-    status: "todo",
-    priority: "none",
-    dueDate: null,
-    dueTime: null,
-    repeat: "none",
-    notes: "",
-    assigneeId: null,
-    linkedListId: null,
-    subtasks: [],
-    attachments: [],
-    position: 0,
-    tags: [],
-    createdAt: "2026-07-01T00:00:00Z",
-    listId: "l1",
-    ...overrides,
-  };
-}
-
-const TODAY = "2026-07-24";
-
-describe("selectDueTasks", () => {
-  it("keeps only open tasks due on or before today", () => {
-    const tasks = [
-      task({ id: "done", done: true, dueDate: "2026-07-20" }),
-      task({ id: "no-due", dueDate: null }),
-      task({ id: "future", dueDate: "2026-07-25" }),
-      task({ id: "today", dueDate: TODAY }),
-      task({ id: "overdue", dueDate: "2026-07-22" }),
-    ];
-
-    expect(selectDueTasks(tasks, TODAY).map((t) => t.id)).toEqual(["overdue", "today"]);
-  });
-
-  it("orders overdue oldest-first, then due-today in input order", () => {
-    const tasks = [
-      task({ id: "today-1", dueDate: TODAY }),
-      task({ id: "overdue-new", dueDate: "2026-07-23" }),
-      task({ id: "today-2", dueDate: TODAY }),
-      task({ id: "overdue-old", dueDate: "2026-07-10" }),
-    ];
-
-    expect(selectDueTasks(tasks, TODAY).map((t) => t.id)).toEqual([
-      "overdue-old",
-      "overdue-new",
-      "today-1",
-      "today-2",
-    ]);
-  });
-
-  it("returns empty for no matches", () => {
-    expect(selectDueTasks([task({ dueDate: "2026-08-01" })], TODAY)).toEqual([]);
-  });
-});
-
-describe("capRows", () => {
-  it("passes through at or under the cap", () => {
-    expect(capRows([1, 2, 3], 3)).toEqual({ shown: [1, 2, 3], extra: 0 });
-  });
-
-  it("slices and counts the remainder over the cap", () => {
-    expect(capRows([1, 2, 3, 4, 5], 3)).toEqual({ shown: [1, 2, 3], extra: 2 });
-  });
-});
 
 describe("noteSnippet", () => {
   it("strips tags, decodes basic entities, collapses whitespace", () => {
@@ -120,11 +46,5 @@ describe("relativeTime", () => {
 describe("formatShortDate", () => {
   it("formats a date-only ISO string", () => {
     expect(formatShortDate("2026-07-21")).toBe("Jul 21");
-  });
-});
-
-describe("localTodayIso", () => {
-  it("returns a local YYYY-MM-DD string", () => {
-    expect(localTodayIso()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

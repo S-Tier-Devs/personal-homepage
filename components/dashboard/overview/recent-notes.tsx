@@ -9,9 +9,8 @@ import { noteSnippet, relativeTime } from "@/lib/dashboard/overview";
 import type { NoteItem } from "@/lib/dashboard/types";
 
 /**
- * Workspace-scoped (unlike the tasks card): both workspaces arrive as props,
- * so the Work/Home toggle is a re-filter, not a refetch — the Notes page's
- * own pattern.
+ * Workspace-scoped: both workspaces arrive as props, so the Work/Home toggle is
+ * a re-filter, not a refetch — the Notes page's own pattern.
  */
 export default function RecentNotes({
   workNotes,
@@ -24,14 +23,12 @@ export default function RecentNotes({
   const notes = workspace === "work" ? workNotes : homeNotes;
 
   // Relative times read the clock, which the server render cannot share —
-  // same sanctioned clock-read-in-effect as tasks-view. Pills appear one
-  // frame after hydration; the rows themselves render immediately.
+  // a sanctioned clock-read-in-effect. Pills appear one frame after hydration; the rows themselves render immediately.
   const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
-    // Same hydration-safe clock read as tasks-brief-view.tsx / tasks-view.tsx;
-    // only caught here because the component is small enough for the compiler
-    // to fully analyze.
+    // Hydration-safe clock read; the lint rule catches it here because the
+    // component is small enough for the compiler to fully analyze.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setNowMs(Date.now());
   }, []);

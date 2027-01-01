@@ -1,0 +1,1 @@
+DROP TABLE "gsd_config" CASCADE;

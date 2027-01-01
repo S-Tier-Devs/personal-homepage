@@ -2,8 +2,8 @@ import Link from "next/link";
 
 /**
  * Shared chrome for Overview cards: header row (title, mono meta, "View all")
- * above arbitrary body content. Deliberately not "use client" — the tasks
- * card uses it from a server tree, Recent notes from a client tree.
+ * above arbitrary body content. Deliberately not "use client" — it has no
+ * client-only needs, so either tree can render it.
  */
 export default function OverviewCard({
   title,

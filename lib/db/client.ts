@@ -6,8 +6,8 @@ import * as schema from "./schema";
 /**
  * Single process-wide pool. basic-xxs (1 instance) against the shared 1GB
  * apps-pg cluster: 4 connections is plenty for a single-admin dashboard and
- * leaves headroom for gsd. Never raise this without checking the cluster's
- * connection limit and gsd's pool size.
+ * leaves headroom for other apps on the cluster. Never raise this without
+ * checking the cluster's connection limit and their pool sizes.
  */
 export const POOL_MAX = 4;
 

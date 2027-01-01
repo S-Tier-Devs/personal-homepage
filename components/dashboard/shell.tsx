@@ -15,12 +15,11 @@ import {
   NoteIcon,
   OverviewIcon,
   PenIcon,
-  TaskIcon,
   WorkIcon,
 } from "@/components/dashboard/icons";
 import { useWorkspace, type Workspace } from "@/components/dashboard/workspace-context";
 
-export type DashboardSection = "overview" | "links" | "notes" | "tasks" | "documents" | "feeds" | "blog" | "settings";
+export type DashboardSection = "overview" | "links" | "notes" | "documents" | "feeds" | "blog" | "settings";
 
 /** Per-section badge counts. Sections without a count render no badge. */
 export type DashboardCounts = Partial<Record<DashboardSection, number>>;
@@ -32,8 +31,8 @@ interface NavEntry {
   Icon: ({ size }: { size?: number }) => React.ReactElement;
   /**
    * The bottom tab bar carries the content sections only (Settings stays
-   * sidebar-only). Overview and Tasks post-date the design's original four;
-   * six tabs.
+   * sidebar-only). Overview post-dates the design's original four;
+   * five tabs.
    */
   inTabBar: boolean;
 }
@@ -42,7 +41,6 @@ const NAV_ENTRIES: NavEntry[] = [
   { key: "overview", label: "Overview", href: "/dashboard", Icon: OverviewIcon, inTabBar: true },
   { key: "links", label: "Links", href: "/dashboard/links", Icon: LinkIcon, inTabBar: true },
   { key: "notes", label: "Notes", href: "/dashboard/notes", Icon: NoteIcon, inTabBar: true },
-  { key: "tasks", label: "Tasks", href: "/dashboard/tasks", Icon: TaskIcon, inTabBar: true },
   { key: "documents", label: "Documents", href: "/dashboard/documents", Icon: DocIcon, inTabBar: true },
   { key: "feeds", label: "Feeds", href: "/dashboard/feeds", Icon: FeedIcon, inTabBar: true },
   { key: "blog", label: "Blog", href: "/dashboard/blog", Icon: PenIcon, inTabBar: false },

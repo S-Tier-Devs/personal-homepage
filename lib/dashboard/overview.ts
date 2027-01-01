@@ -1,14 +1,3 @@
-import type { GsdTask } from "@/lib/gsd/client";
-
-/** Local YYYY-MM-DD for "today", in the viewer's timezone. */
-export function localTodayIso(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
 /** "Jul 21" from a YYYY-MM-DD string. */
 export function formatShortDate(iso: string): string {
   const [year, month, day] = iso.split("-").map(Number);
@@ -17,34 +6,6 @@ export function formatShortDate(iso: string): string {
     month: "short",
     day: "numeric",
   });
-}
-
-/**
- * Open tasks due on or before `todayIso`: overdue first (oldest due date
- * first), then due-today in GSD's own order. GSD due dates are date-only ISO
- * strings, so plain string comparison is a correct date comparison.
- */
-export function selectDueTasks(tasks: GsdTask[], todayIso: string): GsdTask[] {
-  const due = tasks.filter(
-    (t): t is GsdTask & { dueDate: string } =>
-      !t.done && t.dueDate !== null && t.dueDate <= todayIso
-  );
-
-  const overdue = due
-    .filter((t) => t.dueDate < todayIso)
-    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-  const dueToday = due.filter((t) => t.dueDate === todayIso);
-
-  return [...overdue, ...dueToday];
-}
-
-/** First `max` rows plus how many were cut — feeds the "+N more" link. */
-export function capRows<T>(rows: T[], max: number): { shown: T[]; extra: number } {
-  if (rows.length <= max) {
-    return { shown: rows, extra: 0 };
-  }
-
-  return { shown: rows.slice(0, max), extra: rows.length - max };
 }
 
 /**
