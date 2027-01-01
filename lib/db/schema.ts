@@ -6,7 +6,6 @@ import {
   index,
   integer,
   pgTable,
-  smallint,
   text,
   timestamp,
   unique,
@@ -139,19 +138,6 @@ export const filesMetadata = pgTable(
     // .nullsFirst() = Postgres's DESC default; see dashboard_links_ctx_clicks_idx.
     index("files_metadata_visibility_idx").on(t.visibility, t.created_at.desc().nullsFirst()),
   ]
-);
-
-export const gsdConfig = pgTable(
-  "gsd_config",
-  {
-    id: smallint("id").primaryKey().default(1),
-    api_key: text("api_key").notNull(),
-    key_last4: text("key_last4").notNull(),
-    updated_at: timestamp("updated_at", { withTimezone: true, mode: "string" })
-      .notNull()
-      .default(sql`now()`),
-  },
-  (t) => [check("gsd_config_id_check", sql`${t.id} = 1`)]
 );
 
 /** Carried for the 12-month retention policy only; no code reads it. */

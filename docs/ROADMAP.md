@@ -20,3 +20,5 @@ phase lands. Spec:
 | Version | Date | Summary |
 |---|---|---|
 | pre-1.0 | 2026-07-21 → 2026-07-30 | Rebuild v2 through DO migration phase 1 — see docs/FEATURES.md Shipped for the itemised record. No CHANGELOG existed for this period; git history is the source. |
+| 0.2.0 | 2026-10-22 | Public blog, `/dashboard/blog` admin, and the token-authorized blog agent API. |
+| 0.3.0 | 2027-01-01 | Removed the Project-GSD integration (Tasks, Overview tasks card, Settings key card, and their API routes). |

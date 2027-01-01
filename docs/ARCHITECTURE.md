@@ -18,7 +18,7 @@ line numbers; do not paraphrase it from memory.
 Phase 1 has shipped:
 
 - **Data lives in DigitalOcean Managed Postgres**, database `homepage` on the shared
-  `apps-pg` cluster (which also hosts `gsd`), reached through Drizzle ORM over the
+  `apps-pg` cluster (shared with other apps), reached through Drizzle ORM over the
   `postgres` driver. `lib/db/schema.ts` is the schema, `lib/db/client.ts` the handle,
   `drizzle/` the committed migrations, `npm run db:generate` / `npm run db:migrate`
   the workflow. **There is no RLS** — `requireAdminAuth` is the single authorization
@@ -87,9 +87,9 @@ which reads as intermittent lag. `app/dashboard/loading.tsx` gives every section
 instant, prefetched skeleton; keep it, and shape any new skeleton like the real card
 (and its fill-height) so the swap is a fill, not a jump. `loading.tsx` covers the
 *page* fetch, not the cookie-reading layout — that is exactly the sibling-navigation
-cost. A page whose data is a slow *external* call (Tasks → Project-GSD) should
-additionally stream that call behind its own `<Suspense>`, so the navigation itself
-stays instant and only the list area shows the fallback.
+cost. A page whose data is a slow *external* call should additionally stream that
+call behind its own `<Suspense>`, so the navigation itself stays instant and only the
+area waiting on it shows the fallback.
 
 Blog deviations, both deliberate: routes live under `/api/blog/**` (one prefix = one
 auth surface for the token guard), and public blog pages are `force-dynamic` +
@@ -133,10 +133,10 @@ applying `.do/app.yaml` directly: `SPACES_KEY` / `SPACES_SECRET` (`RUN_TIME`,
 `img-src` directive reads it at build time.
 
 **Local dev note:** `.env.local` must carry the real DigitalOcean `DATABASE_URL`
-(public hostname) for `npm run db:migrate` to run at all. The F-013 migration
-`drizzle/0002_*` is committed but **not yet applied anywhere** — not locally, not in
-production. Applying it is on the owner's infra checklist alongside the Spaces
-bucket/key setup.
+(public hostname) for `npm run db:migrate` to run at all.
+`drizzle.__drizzle_migrations` in the database records what is applied. Migrations
+are applied by hand; apply a destructive one only after the deploy that stops using
+the table is ACTIVE.
 
 ### Never apply the committed spec directly
 

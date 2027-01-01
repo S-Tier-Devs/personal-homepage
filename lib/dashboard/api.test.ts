@@ -13,22 +13,22 @@ import { logQueryError } from "./api";
  */
 function drizzleWrappedError(secret: string): Error {
   const cause = Object.assign(
-    new Error('duplicate key value violates unique constraint "gsd_config_pkey"'),
+    new Error('duplicate key value violates unique constraint "api_tokens_token_hash_unique"'),
     { code: "23505" }
   );
 
   return new Error(
-    `Failed query: insert into "gsd_config" ("api_key") values ($1)\nparams: ${secret}`,
+    `Failed query: insert into "api_tokens" ("token_hash") values ($1)\nparams: ${secret}`,
     { cause }
   );
 }
 
 describe("logQueryError", () => {
   it("logs the SQLSTATE and the cause's message, but never the wrapper message that embeds the leaked parameter value", () => {
-    const FAKE_SECRET = "gsd_sk_test_fakeSECRET12345";
+    const FAKE_SECRET = "test_fakeSECRET12345";
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
-    logQueryError("GSD key save error:", drizzleWrappedError(FAKE_SECRET));
+    logQueryError("API token create error:", drizzleWrappedError(FAKE_SECRET));
 
     expect(errorSpy).toHaveBeenCalledTimes(1);
 
@@ -51,9 +51,9 @@ describe("logQueryError", () => {
   it("falls back to the error's own message when there is no cause (e.g. a route-constructed Error)", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
-    logQueryError("GSD key save error:", new Error("upsert returned no row"));
+    logQueryError("API token create error:", new Error("upsert returned no row"));
 
-    expect(errorSpy).toHaveBeenCalledWith("GSD key save error:", null, "upsert returned no row");
+    expect(errorSpy).toHaveBeenCalledWith("API token create error:", null, "upsert returned no row");
 
     errorSpy.mockRestore();
   });

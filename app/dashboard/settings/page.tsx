@@ -2,12 +2,11 @@ import { asc, desc } from "drizzle-orm";
 import type { Metadata } from "next";
 
 import ApiTokensCard from "@/components/dashboard/settings/api-tokens-card";
-import GsdKeyCard from "@/components/dashboard/settings/gsd-key-card";
 import SettingsView from "@/components/dashboard/settings/settings-view";
 import type { ApiTokenMeta } from "@/lib/blog/types";
-import type { Category, GsdKeyStatus } from "@/lib/dashboard/types";
+import type { Category } from "@/lib/dashboard/types";
 import { getDb } from "@/lib/db/client";
-import { apiTokens, dashboardCategories, gsdConfig } from "@/lib/db/schema";
+import { apiTokens, dashboardCategories } from "@/lib/db/schema";
 
 export const metadata: Metadata = {
   title: "Settings",
@@ -24,12 +23,6 @@ const CATEGORY_FIELDS = {
   kind: dashboardCategories.kind,
   name: dashboardCategories.name,
   sort_order: dashboardCategories.sort_order,
-};
-
-/** Status only — key_last4/updated_at. The api_key column is never read for display. */
-const KEY_STATUS_FIELDS = {
-  key_last4: gsdConfig.key_last4,
-  updated_at: gsdConfig.updated_at,
 };
 
 /** Token metadata — never includes token_hash. See lib/blog/types.ts ApiTokenMeta. */
@@ -54,10 +47,10 @@ export default async function SettingsPage() {
   // drizzle-orm's QueryPromise is a lazy thenable — nothing runs until
   // `.then()`/`await`, so building both query objects up front does not start
   // them. `Promise.allSettled` is what actually fires both in the same tick
-  // *and* lets each be handled on its own terms: a failed key-status read is
-  // non-fatal (the card starts as "not connected"), but a failed category
-  // read is fatal, which a bare `Promise.all` could not distinguish once a
-  // Drizzle query throws instead of returning a Supabase-style `{ error }`.
+  // *and* lets each be handled on its own terms: a failed token-list read is
+  // non-fatal (the card starts empty), but a failed category read is fatal, which
+  // a bare `Promise.all` could not distinguish once a Drizzle query throws
+  // instead of returning a Supabase-style `{ error }`.
   const categoriesPromise = db
     .select(CATEGORY_FIELDS)
     .from(dashboardCategories)
@@ -66,15 +59,13 @@ export default async function SettingsPage() {
       asc(dashboardCategories.kind),
       asc(dashboardCategories.sort_order)
     );
-  const keyRowsPromise = db.select(KEY_STATUS_FIELDS).from(gsdConfig).limit(1);
   const tokensPromise = db
     .select(TOKEN_META_FIELDS)
     .from(apiTokens)
     .orderBy(desc(apiTokens.created_at));
 
-  const [categoriesResult, keyRowsResult, tokensResult] = await Promise.allSettled([
+  const [categoriesResult, tokensResult] = await Promise.allSettled([
     categoriesPromise,
-    keyRowsPromise,
     tokensPromise,
   ]);
 
@@ -94,20 +85,6 @@ export default async function SettingsPage() {
 
   const categories = categoriesResult.value as Category[];
 
-  let keyRows: Awaited<typeof keyRowsPromise> = [];
-
-  if (keyRowsResult.status === "fulfilled") {
-    keyRows = keyRowsResult.value;
-  } else {
-    console.error("Settings GSD key status error:", keyRowsResult.reason);
-  }
-
-  const keyStatus: GsdKeyStatus = {
-    configured: keyRows.length > 0,
-    last4: keyRows[0]?.key_last4 ?? null,
-    updated_at: keyRows[0]?.updated_at ?? null,
-  };
-
   let tokens: ApiTokenMeta[] = [];
 
   if (tokensResult.status === "fulfilled") {
@@ -119,7 +96,6 @@ export default async function SettingsPage() {
   return (
     <>
       <SettingsView initialCategories={categories} />
-      <GsdKeyCard initialStatus={keyStatus} />
       <ApiTokensCard initialTokens={tokens} />
     </>
   );

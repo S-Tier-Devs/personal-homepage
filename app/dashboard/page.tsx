@@ -1,12 +1,8 @@
 import { asc, desc, eq } from "drizzle-orm";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import FrequentLinks from "@/components/dashboard/overview/frequent-links";
-import OverviewCard from "@/components/dashboard/overview/overview-card";
 import RecentNotes from "@/components/dashboard/overview/recent-notes";
-import TasksBrief from "@/components/dashboard/overview/tasks-brief";
-import TasksBriefSkeleton from "@/components/dashboard/overview/tasks-brief-skeleton";
 import type { LinkItem, NoteItem } from "@/lib/dashboard/types";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { dashboardLinks, dashboardNotes } from "@/lib/db/schema";
@@ -15,8 +11,7 @@ export const metadata: Metadata = {
   title: "Overview",
 };
 
-// Cookie reads and the no-store GSD fetch force this anyway; declared to
-// match the Tasks page's explicitness.
+// Cookie reads force this anyway; declared so the intent is explicit.
 export const dynamic = "force-dynamic";
 
 /** Mirrors a PostgREST `{ data, error }` result so the error-combination logic
@@ -67,10 +62,9 @@ async function fetchWorkspaceLinks(
 }
 
 /**
- * Post-login briefing: due & overdue tasks (streamed — GSD is an external
- * call and must not block the page), then recent notes. The notes queries
- * are fast reads, awaited before first byte; per-workspace limits keep one
- * workspace from starving the other in the client-side re-filter.
+ * Post-login briefing: recent notes, then frequent links. Both are fast reads,
+ * awaited before first byte; per-workspace limits keep one workspace from
+ * starving the other in the client-side re-filter.
  */
 export default async function OverviewPage() {
   // The dashboard layout has already established that the caller is the admin.
@@ -104,12 +98,6 @@ export default async function OverviewPage() {
 
   return (
     <>
-      <OverviewCard title="Needs attention" meta="project-gsd" href="/dashboard/tasks">
-        <Suspense fallback={<TasksBriefSkeleton />}>
-          <TasksBrief />
-        </Suspense>
-      </OverviewCard>
-
       {notesError ? (
         <section className="rounded-2xl border border-border bg-surface p-5 shadow">
           <h2 className="font-heading text-[17px] font-semibold">Recent notes</h2>

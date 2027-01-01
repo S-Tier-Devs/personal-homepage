@@ -7,6 +7,13 @@ section here in the same commit.
 here; docs/FEATURES.md → Shipped carries the itemised record with its plan for each
 item, and git history is the source of truth. -->
 
+## [0.3.0] — 2027-01-01
+- Removed the Project-GSD integration, as the service is being shut down. Gone: the
+  Tasks section, the Overview "Needs attention" card, the Settings API key card, and
+  the `/api/tasks` and `/api/gsd-key` routes.
+- The `gsd_config` table is dropped by migration 0003, applied by hand after the
+  deploy.
+
 ## [0.2.0] — 2026-10-22
 - Public blog: `/blog` index, `/blog/[slug]` articles, `/blog/rss.xml`, and blog
   entries in `sitemap.ts`.
