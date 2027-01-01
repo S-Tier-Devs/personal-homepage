@@ -7,13 +7,6 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    name: "Get Stuff Done",
-    description:
-      "A focused task manager for people who just want to get things done.",
-    url: "https://www.project-gsd.com",
-    host: "project-gsd.com",
-  },
-  {
     name: "Pokémon Database",
     description: "A fast, searchable database of Pokémon GO data and stats.",
     url: "https://pogo-db.com/",
